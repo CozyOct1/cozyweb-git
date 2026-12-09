@@ -1,0 +1,5 @@
+# Integrate this site block in the shared Caddy configuration.
+git.cozyweb.cloud {
+    encode gzip
+    reverse_proxy gitea:3000
+}

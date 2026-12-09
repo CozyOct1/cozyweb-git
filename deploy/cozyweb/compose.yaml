@@ -1,0 +1,63 @@
+services:
+  gitea:
+    image: docker.gitea.com/gitea:28.3.0-rootless
+    container_name: gitea
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    pids_limit: 256
+    mem_limit: 256m
+    mem_reservation: 64m
+    environment:
+      TZ: Asia/Shanghai
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__database__PATH: /var/lib/gitea/data/gitea.db
+      GITEA__server__DOMAIN: git.cozyweb.cloud
+      GITEA__server__ROOT_URL: https://git.cozyweb.cloud/
+      GITEA__server__HTTP_PORT: '3000'
+      GITEA__server__SSH_DOMAIN: ${GITEA_SSH_HOST:-localhost}
+      GITEA__server__SSH_PORT: '2222'
+      GITEA__server__SSH_LISTEN_PORT: '2222'
+      GITEA__server__START_SSH_SERVER: 'true'
+      GITEA__server__OFFLINE_MODE: 'true'
+      GITEA__server__LFS_START_SERVER: 'false'
+      GITEA__server__LANDING_PAGE: login
+      GITEA__service__DISABLE_REGISTRATION: 'true'
+      GITEA__service__REQUIRE_SIGNIN_VIEW: 'true'
+      GITEA__service__SHOW_REGISTRATION_BUTTON: 'false'
+      GITEA__security__INSTALL_LOCK: ${GITEA_INSTALL_LOCK:-false}
+      GITEA__repository__DEFAULT_PRIVATE: private
+      GITEA__repository__DISABLE_MIGRATIONS: 'true'
+      GITEA__packages__ENABLED: 'false'
+      GITEA__actions__ENABLED: 'false'
+      GITEA__cron__ENABLED: 'false'
+      GITEA__mirror__ENABLED: 'false'
+    volumes:
+    - ${COZYWEB_STATE_DIR:-./state}/data:/var/lib/gitea
+    - ${COZYWEB_STATE_DIR:-./state}/config:/etc/gitea
+    tmpfs:
+    - /tmp:size=64m,mode=1777
+    ports:
+    - 127.0.0.1:3002:3000
+    - 127.0.0.1:2222:2222
+    networks:
+    - gitea_private
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget --spider -q http://127.0.0.1:3000/api/healthz || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+networks:
+  gitea_private:
+    name: gitea_private
