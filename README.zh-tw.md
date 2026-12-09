@@ -4,7 +4,7 @@
 
 CozyWeb 的自架 Git 服務使用 Gitea 28.3.0 rootless 映像。儲存庫保留上游原始碼及 MIT 授權，並提供 Docker Compose、環境變數與 Caddy 範本。
 
-需要 Docker 和 Docker Compose。備妥 `.env` 和資料目錄後，在 `http://127.0.0.1:3002` 完成新安裝。SSH 入口預設監聽本機連接埠 2222。初始化後設定安裝鎖，接入網域時讓 Caddy 加入 `gitea_private` 網路。
+需要 Docker 和 Docker Compose。備妥 `.env` 和資料目錄，並確認部署使用的容器帳戶（UID 和 GID `1000:1000`）可寫入資料及設定目錄。開啟 `http://127.0.0.1:3002` 完成新安裝。SSH 入口預設監聽本機連接埠 2222。初始化後設定安裝鎖，接入網域時讓 Caddy 加入 `gitea_private` 網路。
 
 [造訪站點](https://git.cozyweb.cloud/) · [快速開始](README.md#快速开始) · [Docker Compose](deploy/cozyweb/compose.yaml) · [部署說明](deploy/cozyweb/README.md) · [MIT](LICENSE) · [Gitea v28.3.0](https://github.com/go-gitea/gitea/tree/v28.3.0)
 
