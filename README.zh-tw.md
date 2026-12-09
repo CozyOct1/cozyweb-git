@@ -2,10 +2,11 @@
 
 ## CozyWeb 部署
 
-本儲存庫以 Gitea v28.3.0 為基礎，用於 git.cozyweb.cloud。CozyWeb 提供 Docker Compose、環境變數與 Caddy 範本。備妥 Docker Compose、專用環境檔及持久化目錄後，依部署說明啟動服務。
+CozyWeb 的自架 Git 服務使用 Gitea 28.3.0 rootless 映像。儲存庫保留上游原始碼及 MIT 授權，並提供 Docker Compose、環境變數與 Caddy 範本。
 
-[CozyWeb README](README.md) · [Docker Compose](deploy/cozyweb/compose.yaml) · [Docker / Caddy](deploy/cozyweb/README.md) · [MIT](LICENSE) · [Gitea v28.3.0](https://github.com/go-gitea/gitea/tree/v28.3.0)
+需要 Docker 和 Docker Compose。備妥 `.env` 和資料目錄後，在 `http://127.0.0.1:3002` 完成新安裝。SSH 入口預設監聽本機連接埠 2222。初始化後設定安裝鎖，接入網域時讓 Caddy 加入 `gitea_private` 網路。
 
+[造訪站點](https://git.cozyweb.cloud/) · [快速開始](README.md#快速开始) · [Docker Compose](deploy/cozyweb/compose.yaml) · [部署說明](deploy/cozyweb/README.md) · [MIT](LICENSE) · [Gitea v28.3.0](https://github.com/go-gitea/gitea/tree/v28.3.0)
 
 [![](https://github.com/go-gitea/gitea/actions/workflows/release-nightly.yml/badge.svg?branch=main)](https://github.com/go-gitea/gitea/actions/workflows/release-nightly.yml?query=branch%3Amain "Release Nightly")
 [![](https://img.shields.io/discord/322538954119184384.svg?logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/Gitea "Join the Discord chat at https://discord.gg/Gitea")

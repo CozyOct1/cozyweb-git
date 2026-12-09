@@ -1,15 +1,12 @@
 # CozyWeb Git
 
-CozyWeb 的自托管 Git 服务，基于 Gitea。仓库保留上游源码，并提供运行 `git.cozyweb.cloud` 所用的 rootless Docker Compose 模板。
+CozyWeb 的自托管 Git 服务，基于 Gitea，为团队和个人提供代码托管与仓库管理。
 
-[![部署镜像 Gitea 28.3.0 rootless](https://img.shields.io/badge/Gitea-28.3.0--rootless-609926)](deploy/cozyweb/compose.yaml)
-[![上游许可证 MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[访问站点](https://git.cozyweb.cloud/) · [部署说明](deploy/cozyweb/README.md) · [简体中文上游文档](README.zh-cn.md) · [繁體中文上游文件](README.zh-tw.md)
 
-[上游 README](README.upstream.md) · [原版简体中文](README.zh-cn.md) · [原版繁體中文](README.zh-tw.md)
+## 快速开始
 
-## 启动本地实例
-
-需要 Docker 和 Docker Compose。将数据目录的写权限授予容器运行用户后，运行以下命令。
+需要 Docker 和 Docker Compose。以下步骤用于新实例。创建挂载目录后，确保 Gitea 容器用户拥有写权限。
 
 ```sh
 cd deploy/cozyweb
@@ -19,12 +16,14 @@ docker compose config --quiet
 docker compose up -d
 ```
 
-打开 `http://127.0.0.1:3002` 完成安装并创建管理员。SQLite 数据和 Gitea 配置分别写入 `state/data` 与 `state/config`。SSH 入口绑定在本地端口 2222。
+打开 `http://127.0.0.1:3002` 完成安装并创建管理员。SSH 入口默认监听本地端口 2222。
 
-## 部署到 CozyWeb
+## 部署与维护
 
-部署说明覆盖初始化锁、SSH 主机名和 Caddy 反向代理。站点模板关闭公开注册，并要求登录后查看站点。生产仓库、账号和密钥由实例的持久化目录管理。[部署说明](deploy/cozyweb/README.md)
+SQLite 数据和 Gitea 配置默认分别保存在 `state/data` 与 `state/config`。初始化完成后，将 `.env` 中的 `GITEA_INSTALL_LOCK` 设为 `true`，然后重新运行 `docker compose up -d`。站点模板关闭公开注册，并要求登录后查看站点。
+
+如需接入域名，将 Caddy 加入 `gitea_private` 网络。SSH 主机名、已有实例恢复和数据目录配置见部署文档。[Docker Compose](deploy/cozyweb/compose.yaml) · [Caddy 示例](deploy/cozyweb/Caddyfile.example) · [部署说明](deploy/cozyweb/README.md)
 
 ## 上游与许可
 
-上游项目维护 Gitea 的应用代码与发行版。本仓库随源码保留 MIT 许可证。[Gitea 上游](https://github.com/go-gitea/gitea) · [许可证](LICENSE)
+部署模板使用 Gitea **28.3.0 rootless** 镜像。仓库保留该版本上游源码及 MIT 许可证，CozyWeb 部分提供部署模板和部署文档。[Gitea 上游](https://github.com/go-gitea/gitea) · [上游 README](README.upstream.md) · [许可证](LICENSE)
